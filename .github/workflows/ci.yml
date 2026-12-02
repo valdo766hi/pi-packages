@@ -95,6 +95,6 @@ jobs:
           npm pkg set --workspace=packages/lazy-skill-tool \
             "devDependencies.@earendil-works/pi-coding-agent=$PI_VERSION"
       - name: Install selected dependencies
-        run: npm install --ignore-scripts
+        run: rm -f package-lock.json && npm install --ignore-scripts
       - name: Check compatibility
         run: npm run check

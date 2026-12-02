@@ -32,9 +32,10 @@ npm run check
 gates, and verifies every workspace tarball. Keep source, tests, changelogs,
 documentation, and metadata together under `packages/<name>`.
 
-Development uses Pi 1.1.0 and TypeBox 1.3.34. Compatibility checks cover Pi
-0.85.1 / permission-system 32.1.0 and Pi 1.0.0 or 1.1.0 / permission-system 39.0.2
-on Node.js 22.19 and 24. Permission-system is a development-only UI contract fixture;
+Development uses Pi 1.7.0, permission-system 46.1.0, and TypeBox 1.3.34.
+Compatibility checks cover Pi 0.85.1 / permission-system 32.1.0, Pi 1.1.0 /
+permission-system 39.0.2, and Pi 1.7.0 / permission-system 46.1.0 on Node.js
+22.19 and 24. Permission-system is a development-only UI contract fixture;
 consumers install it separately if using YOLO.
 
 **Dependency advisory:** The Pi 1.0.0 compatibility fixture installs
@@ -58,9 +59,9 @@ Current published versions:
 
 | Workspace | Version | Release tag |
 | --- | --- | --- |
-| `fast` | `0.1.3` | `pi-fast-0.1.3` |
-| `footer` | `0.3.0` | `pi-footer-0.3.0` |
-| `yolo` | `0.1.7` | `pi-yolo-0.1.7` |
+| `fast` | `0.1.6` | `pi-fast-0.1.6` |
+| `footer` | `0.3.1` | `pi-footer-0.3.1` |
+| `yolo` | `0.2.0` | `pi-yolo-0.2.0` |
 | `lazy-skill-tool` | `0.3.1` | `pi-lazy-skill-tool-0.3.1` |
 
 For subsequent releases, bump the chosen workspace with

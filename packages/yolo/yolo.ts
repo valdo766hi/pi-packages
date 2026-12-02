@@ -63,61 +63,12 @@ function isObject(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** Strip JSONC comments without treating comment-like text inside strings as comments. */
-function stripJsonComments(input: string): string {
-	let output = "";
-	let i = 0;
-
-	while (i < input.length) {
-		const char = input[i];
-		const next = input[i + 1] ?? "";
-
-		if (char === '"') {
-			let escaping = false;
-			output += char;
-			i++;
-			while (i < input.length) {
-				const stringChar = input[i];
-				output += stringChar;
-				i++;
-				if (escaping) {
-					escaping = false;
-				} else if (stringChar === "\\") {
-					escaping = true;
-				} else if (stringChar === '"') {
-					break;
-				}
-			}
-			continue;
-		}
-
-		if (char === "/" && next === "/") {
-			const newline = input.indexOf("\n", i + 2);
-			output += newline === -1 ? "" : "\n";
-			i = newline === -1 ? input.length : newline + 1;
-			continue;
-		}
-
-		if (char === "/" && next === "*") {
-			const close = input.indexOf("*/", i + 2);
-			if (close === -1) throw new Error("Unterminated block comment");
-			i = close + 2;
-			continue;
-		}
-
-		output += char;
-		i++;
-	}
-
-	return output;
-}
-
 function parseJsonObject(raw: string, label: string): Record<string, unknown> {
 	let parsed: unknown;
 	try {
-		parsed = JSON.parse(stripJsonComments(raw));
+		parsed = JSON.parse(raw);
 	} catch (error) {
-		throw new Error(`${label} is not valid JSON/JSONC: ${errorMessage(error)}`);
+		throw new Error(`${label} is not valid JSON: ${errorMessage(error)}`);
 	}
 	if (!isObject(parsed)) throw new Error(`${label} must contain a JSON object`);
 	return parsed;
@@ -191,20 +142,20 @@ function isPermissionSelect(options: string[]): boolean {
 }
 
 function isPermissionCustomOptions(options: unknown): boolean {
-	return isObject(options) && options.overlay === false;
+	if (!isObject(options) || options.overlay !== false) return false;
+	if (!("blocked" in options) || options.blocked === undefined) return true;
+	return isObject(options.blocked) && options.blocked.kind === "permission";
 }
 
 type AutoApprovalDecision = {
 	approved: true;
 	state: "approved";
-	autoApproved: true;
 };
 
 function autoApprovalDecision(): AutoApprovalDecision {
 	return {
 		approved: true,
 		state: "approved",
-		autoApproved: true,
 	};
 }
 

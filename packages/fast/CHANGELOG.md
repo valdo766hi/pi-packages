@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- Widen Pi 1.x peer dependency ranges (`>=1.0.0 <2.0.0`) and validate against Pi 1.7.0.
+
 ## 0.1.5
 
 - Add `--fast` to start sessions with OpenAI priority requests enabled.

@@ -12,9 +12,10 @@ This extension registers `--yolo` and `/yolo` to control a session-local
 approval overlay for `@gotgenes/pi-permission-system`. Install that
 permission-system extension separately before using YOLO.
 
-Validated pairs: Pi 0.85.1 with permission-system 32.1.0, and Pi 1.0.0 or 1.1.0
-with permission-system 39.0.2, on Node.js 22.19+. Versions 33–38 are not claimed as
-compatible. See [CHANGELOG.md](./CHANGELOG.md) for release notes.
+Validated pairs: Pi 0.85.1 with permission-system 32.1.0, Pi 1.1.0 with
+permission-system 39.0.2, and Pi 1.7.0 with permission-system 46.1.0, on
+Node.js 22.19+. Versions 33–38 are not claimed as compatible. See
+[CHANGELOG.md](./CHANGELOG.md) for release notes.
 
 ## Commands
 
@@ -69,10 +70,10 @@ If the native permission-system extension is not loaded,
 YOLO state can still be persisted but there is no permission prompt to
 intercept.
 
-Keep the native permission-system `yoloMode` setting disabled. If it is enabled
-by another configuration source, that native global mode remains independent of
-this session-local overlay. Concurrent sessions can still share the native
-permission system, but their `pi-yolo` overlay state is stored separately.
+Do not enable native global `yoloMode` on older permission-system releases (removed
+in permission-system 45.0.0 in favor of in-memory `--auto-approve`). Concurrent
+sessions can still share the native permission system, while each session's
+`pi-yolo` overlay state is stored separately.
 
 A corrupt state file is reported as `YOLO: ERROR` rather than silently claiming
 that permissions are OFF. Input is handled, unsafe tool calls are blocked and

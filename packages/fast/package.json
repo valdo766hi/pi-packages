@@ -1,6 +1,6 @@
 {
   "name": "@valdo766hi/pi-fast",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Pi extension for OpenAI priority service-tier requests",
   "type": "module",
   "license": "Apache-2.0",
@@ -32,7 +32,7 @@
     ]
   },
   "peerDependencies": {
-    "@earendil-works/pi-ai": ">=0.85.1 <0.86.0 || >=1.0.0 <1.2.0",
-    "@earendil-works/pi-coding-agent": ">=0.85.1 <0.86.0 || >=1.0.0 <1.2.0"
+    "@earendil-works/pi-ai": ">=0.85.1 <0.86.0 || >=1.0.0 <2.0.0",
+    "@earendil-works/pi-coding-agent": ">=0.85.1 <0.86.0 || >=1.0.0 <2.0.0"
   }
 }

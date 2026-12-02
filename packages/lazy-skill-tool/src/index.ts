@@ -272,7 +272,8 @@ function adaptiveDisclosure(
 	ctx: ExtensionContext,
 	snapshot: SkillSnapshot,
 ) {
-	const explicit = parseExplicitSkillInvocation(event.prompt);
+	const prompt = "prompt" in event && typeof event.prompt === "string" ? event.prompt : "";
+	const explicit = parseExplicitSkillInvocation(prompt);
 	return discloseAdaptiveCatalog({
 		index: snapshot.routingIndex ?? {
 			documents: [],
@@ -280,7 +281,7 @@ function adaptiveDisclosure(
 			averageDocumentLength: 0,
 		},
 		query: buildRoutingQuery(
-			event.prompt,
+			prompt,
 			ctx.sessionManager.buildContextEntries(),
 		),
 		modelVisible: snapshot.modelVisible,

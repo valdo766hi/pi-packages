@@ -2,7 +2,7 @@
 
 ## 0.3.1
 
-- Support Pi 1.1.x and validate against Pi 1.1.0; retain Pi 0.85.x and 1.0.x compatibility.
+- Widen Pi 1.x peer dependency ranges (`>=1.0.0 <2.0.0`) and validate against Pi 1.1.0 and 1.7.0; retain Pi 0.85.x compatibility.
 
 ## 0.3.0
 

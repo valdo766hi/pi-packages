@@ -71,10 +71,10 @@ jobs:
         host:
           - pi: "0.85.1"
             permissions: "32.1.0"
-          - pi: "1.0.0"
-            permissions: "39.0.2"
           - pi: "1.1.0"
             permissions: "39.0.2"
+          - pi: "1.7.0"
+            permissions: "46.1.0"
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:

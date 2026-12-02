@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Support `@gotgenes/pi-permission-system` up to 46.x and Pi 1.x (`>=1.0.0 <2.0.0`); validated against Pi 1.7.0 and permission-system 46.1.0.
+- Require `blocked.kind === "permission"` when `blocked` options are present on inline custom dialogs, avoiding false interception of unrelated inline prompts.
+- Return the clean `{ approved: true, state: "approved" }` decision shape and remove unused JSONC comment stripping for YOLO's JSON session state file.
+
 ## 0.1.9
 
 - Add `--yolo` to start sessions with the permission approval overlay enabled.

@@ -285,7 +285,6 @@ test("YOLO auto-approves permission prompts through the public UI event", async 
 			assert.deepEqual(decision, {
 				approved: true,
 				state: "approved",
-				autoApproved: true,
 			});
 			assert.equal(yolo.customCalls(), 0);
 		});
@@ -595,7 +594,13 @@ test("enabled YOLO rejects malformed, overlapping, and expired prompt arms", asy
 			assert.equal(await permission, "Yes");
 
 			emitPermissionPrompt(yolo);
-			assert.deepEqual(await yolo.ctx.ui.custom(() => undefined, { overlay: true }), { original: true });
+			const overlayDialog = yolo.ctx.ui.custom(() => undefined, { overlay: true });
+			const otherBlockedDialog = yolo.ctx.ui.custom(() => undefined, { overlay: false, blocked: { kind: "other" } });
+			const permissionDialog = yolo.ctx.ui.custom(() => undefined, { overlay: false, blocked: { kind: "permission", message: "Permission Required" } });
+			assert.deepEqual(await overlayDialog, { original: true });
+			assert.deepEqual(await otherBlockedDialog, { original: true });
+			assert.deepEqual(await permissionDialog, { approved: true, state: "approved" });
+			// Expired arm after awaiting must not approve a subsequent dialog.
 			assert.deepEqual(await yolo.ctx.ui.custom(() => undefined, { overlay: false }), { original: true });
 			yolo.handlers.get("session_shutdown")!({}, yolo.ctx);
 		});

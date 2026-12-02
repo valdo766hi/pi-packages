@@ -94,6 +94,12 @@ jobs:
             "devDependencies.@gotgenes/pi-permission-system=$PERMISSIONS_VERSION"
           npm pkg set --workspace=packages/lazy-skill-tool \
             "devDependencies.@earendil-works/pi-coding-agent=$PI_VERSION"
+          if [[ "$PI_VERSION" == 1.* ]]; then
+            npm pkg set \
+              "overrides.@earendil-works/pi-codemode=$PI_VERSION" \
+              "overrides.@earendil-works/pi-mcp=$PI_VERSION" \
+              "overrides.@earendil-works/pi-agent-core=$PI_VERSION"
+          fi
       - name: Install selected dependencies
         run: rm -f package-lock.json && npm install --ignore-scripts
       - name: Check compatibility

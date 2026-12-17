@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Support `@gotgenes/pi-permission-system` up to 53.x (`>=39.0.2 <54.0.0`); validated against Pi 1.10.0 and permission-system 53.0.0.
+
 ## 0.2.0
 
 - Support `@gotgenes/pi-permission-system` up to 46.x and Pi 1.x (`>=1.0.0 <2.0.0`); validated against Pi 1.7.0 and permission-system 46.1.0.
